@@ -4,14 +4,14 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 
 const TEXTURE_FILES = {
-    mercury_surface_comp: "spaceAR_textures/Mercury_MESSENGER_MDIS_Basemap_EnhancedColor_Mosaic_Global_8192.png",
-    mercury_surface_albedo: "spaceAR_textures/Mercury_MESSENGER_mosaic_global_500m_2013.png",
-    venus_surface: "spaceAR_textures/venusmap.png",
+    mercury_surface_comp: "spaceAR_assets/Mercury_MESSENGER_MDIS_Basemap_EnhancedColor_Mosaic_Global_8192.png",
+    mercury_surface_albedo: "spaceAR_assets/Mercury_MESSENGER_mosaic_global_500m_2013.png",
+    venus_surface: "spaceAR_assets/venusmap.png",
 };
 
 const DATA_FILES = {
-  lines: "lines.json",
-  meshes: "meshes.json",
+  lines: "spaceAR_assets/lines.json",
+  meshes: "spaceAR_assets/meshes.json",
 }
 
 const COLOR_MAP = [
