@@ -123,6 +123,48 @@ line-height: 2rem;
     pointer-events: none; /* Allows clicks to pass through the overlay to the image */
   }
 
+.paraview .viewer {
+    position: relative;
+    width: 90vw;
+    height: 85vh;
+    margin: 0 auto;
+}
+.paraview .viewer iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+.paraview #infoOverlayBtn {
+    position: absolute;
+    bottom: 10px;
+    right: 180px;
+    z-index: 10;
+    background-color: #272727;
+    color: white;
+    font-weight: bold;
+    border: none;
+    padding: 2px 4px;
+    cursor: pointer;
+}
+.paraview #infoPanel {
+    position: absolute;
+    top: 80px;
+    left: 350px;
+    z-index: 10;
+    max-width: 600px;
+    background-color: rgba(255, 255, 255, 0.3);
+    padding: 20px;
+    border-radius: 5px;
+    display: none; 
+}
+.paraview #infoPanel.open {
+    display: block; 
+}
+.paraview #infoOverlayBtn.hidden {
+    display: none; 
+}
+
 .ar-page .planet-viewer {
     position: relative;
     flex: 1 0 auto;

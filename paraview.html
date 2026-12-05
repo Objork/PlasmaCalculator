@@ -45,7 +45,6 @@
         </div>
     </nav>
 
-
     <h1 class="display-4 text-center" style="color: #4981aa;">ParaView Online Visualization</h1>
     <div class="text-center">
         <h2 class="earth mx">Choose celestial body</h2>
@@ -59,58 +58,13 @@
                 </select>
     </div> 
 
-    
-   <style>
-    .viewer {
-        position: relative;
-        width: 90vw;
-        height: 85vh;
-        margin: 0 auto;
-    }
-    .viewer iframe {
-        display: block;
-        width: 100%;
-        height: 100%;
-        border: none;
-    }
-    #infoOverlayBtn {
-        position: absolute;
-        bottom: 10px;
-        right: 180px;
-        z-index: 10;
-        background-color: #272727;
-        color: white;
-        font-weight: bold;
-        border: none;
-        padding: 2px 4px;
-        cursor: pointer;
-    }
-    #infoPanel {
-        position: absolute;
-        top: 80px;
-        left: 350px;
-        z-index: 10;
-        max-width: 600px;
-        background-color: rgba(255, 255, 255, 0.3);
-        padding: 20px;
-        border-radius: 5px;
-        display: none; 
-    }
-    #infoPanel.open {
-        display: block; 
-    }
-    #infoOverlayBtn.hidden {
-        display: none; 
-    }
-
-   </style>
-
-   <div class="viewer">
-        <iframe id='iframe' style='display:block; margin:0 auto; border:0; width:90vw; height:85vh;'></iframe>
-        <button id="infoOverlayBtn"> Information </button>
-        <div id = "infoPanel">
-            <h3 id = "infoTitle"></h3>
-            <p id = "infoText"></p>
+   <div class="paraview">
+       <div class="viewer">
+           <iframe id='iframe' style='display:block; margin:0 auto; border:0; width:90vw; height:85vh;'></iframe>
+           <button id="infoOverlayBtn"> Information </button>
+           <div id = "infoPanel">
+               <h3 id = "infoTitle"></h3>
+               <p id = "infoText"></p>
         </div>
     </div>
 
@@ -164,7 +118,7 @@
     iframe.onload = function () { iframeReady = true; maybeShow(); };
 
     fetch(datadir + file)
-        .then(function (r) { return r.blob(); })
+        .then(function (r) { if (!r.ok) throw new Error("HTTP" + r.status); return r.body.pipeTo(new WritableStream()); })
         .catch(function () {})
         .then(function () { fileReady = true; maybeShow(); });
 

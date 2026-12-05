@@ -88,14 +88,14 @@ else if(selectedOption.value==2){
 const PLANETS = {
     mercury: {
         title: "MERCURY", 
-        name: "Mercury",
-        btn: "plotBtnMercury",
-        suffix: "Mer",
-        bz_sbt: 1.5724e-07,
-        xNose: 1.4,
-        bsFixed: null,
-        drawMP: true,
-        range: 4,
+        name: "Mercury", 
+        btn: "plotBtnMercury", 
+        suffix: "Mer", 
+        bz_sbt: 1.5724e-07, 
+        xNose: 1.4, 
+        bsFixed: null, 
+        drawMP: true, 
+        range: 4, 
         dtick: 5,
         color: "#ABACAB",
     },
@@ -179,22 +179,22 @@ const PLANETS = {
         xdtick: 15,
         color: "#ABD1D8",
     },
+
     neptune: {
-        title: "NEPTUNE", 
-        name: "Neptune",
-        btn: "plotBtnNeptune",
-        suffix: "N",
-        bz_sbt: 2.0374e-09,
-        xNose: 23,
-        bsFixed: null,
-        drawMP: true,
-        range: 60,
-        dtick: 15,
-        xdtick: 15,
-        color: "#5CA1E5",
+        title: "NEPTUNE", // SETS THE TITLE OF THE PLOT
+        name: "Neptune", // SETS THE NAME OF THE PLANET
+        btn: "plotBtnNeptune", // SETS THE ID OF THE BUTTON TO PLOT THE PLANET
+        suffix: "N", // SETS THE SUFFIX FOR THE INPUT ELEMENTS
+        bz_sbt: 2.0374e-09, // SETS THE MAGNETIC FIELD STRENGTH OF THE PLANET
+        xNose: 23, // SETS THE NOSE OF THE MAGNETOPAUSE IN PLANETARY RADII
+        bsFixed: null, // SETS THE FIXED BOW SHOCK POSITION IN PLANETARY RADII (NULL IF NOT FIXED)
+        drawMP: true, // SETS WHETHER TO DRAW THE MAGNETOPAUSE OR NOT
+        range: 60, // SETS THE RANGE OF THE PLOT IN PLANETARY RADII
+        dtick: 15, // SETS THE TICK INTERVAL FOR THE Y-AXIS
+        xdtick: 15, // SETS THE TICK INTERVAL FOR THE X-AXIS
+        color: "#5CA1E5", // SETS THE COLOR OF THE PLANET IN HEX FORMAT
     },
 }
-
 
 function drawPlanet(planet, u_sw, n_sw, ro, kappa, ecc, bs) {
     const p_dyn=(1.67e-27)*((u_sw*1e3)**2)*(n_sw*1e6)
@@ -247,7 +247,6 @@ function drawPlanet(planet, u_sw, n_sw, ro, kappa, ecc, bs) {
     const lamdakareIleTopla=_.map(neg_mu_tmp_sqr, function(a){return  a+Math.pow(lamda,2)});
     const x_MP=_.map(lamdakareIleTopla, function(bol){return bol/2+x_o_mp});
     const y_MP=_.map(muu_tmp_MP, function(a){ return a*lamda});
-
 
     const data = [
         {x: filtered_x, y: y_bs, type: 'scatter', name:'Bowshock', line: {color: 'blue', width: 2}},
