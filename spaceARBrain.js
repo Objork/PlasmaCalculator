@@ -1,19 +1,19 @@
 import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js'; // Import controls that allows the user to rotate, zoom, and pan the camera around the scene
 
 
-
+// Define the paths to the texture files for Mercury and Venus
 const TEXTURE_FILES = {
     mercury_surface_comp: "spaceAR_assets/Mercury_MESSENGER_MDIS_Basemap_EnhancedColor_Mosaic_Global_8192.png",
     mercury_surface_albedo: "spaceAR_assets/Mercury_MESSENGER_mosaic_global_500m_2013.png",
     venus_surface: "spaceAR_assets/venusmap.png",
-};
-
+}; 
+// Define the paths to the data files for lines and meshes
 const DATA_FILES = {
   lines: "spaceAR_assets/lines.json",
   meshes: "spaceAR_assets/meshes.json",
 }
-
+// Define a color map for visualizing the magnetic field lines
 const COLOR_MAP = [
     [0, 0, 16],
     [51, 4, 150],
@@ -32,17 +32,17 @@ const COLOR_MAP = [
     [249, 220, 35],
     [240, 249, 33],
 ]
-
+// Define the names of the oxygen contours for Venus
 const VENUS_O_CONTOURS = ["o1", "o2", "o3"];
-
+// Define the colors for the oxygen contours
 const CONTOUR_COLORS = {
   o1: [0.12, 0.15, 0.78],
   o2: [1.0, 0.66, 0.80],
   o3: [1.0, 0.66, 0.80]
 }
-
+// HTML container for the 3D scene
 const container = document.getElementById("brain-container");
-
+// SET UP THREE.JS SCENE, CAMERA, RENDERER, AND CONTROLS
 const camera = new THREE.PerspectiveCamera(75, 1, 0.1, 1000);
 camera.position.set(3, 3, 10);
 
@@ -76,16 +76,17 @@ const mercury_scene = new THREE.Scene();
 
 let active_scene = venus_scene;
 
+// Define the texture files for Mercury's different surface representations
 const MERCURY_TEXTURES = {
   albedo: TEXTURE_FILES.mercury_surface_albedo,
   composition: TEXTURE_FILES.mercury_surface_comp
 }
-
+// Define the layers for Venus and Mercury, including planet meshes, magnetic field lines, and oxygen contours
 const layers = {venus: {planet:[], lines: [], contours: []}, mercury: {planet:[], lines:[]},};
 
 const textureLoader = new THREE.TextureLoader();
 const textureCache = {};
-
+// Define the planet configurations, including their respective scenes, textures, and texture rotations
 const PLANETS = {
     venus: { scene: venus_scene, texture: TEXTURE_FILES.venus_surface, texture_rotation: Math.PI },
     mercury: { scene: mercury_scene, texture: TEXTURE_FILES.mercury_surface_albedo, texture_rotation: Math.PI  / 2 },
@@ -103,6 +104,8 @@ function colorFromData(data) {
   const fraction = position - index;
   return COLOR_MAP[index].map((c, i) => (c + (COLOR_MAP[index + 1][i] - c) * fraction) / 255);
 }
+
+// Create field lines from the provided data, including positions and colors
 
 function createFieldLines(data) {
   const points = new Int16Array(deodeData(data.pts).buffer);
@@ -124,7 +127,7 @@ function createFieldLines(data) {
   geometry.setAttribute("color", new THREE.Float32BufferAttribute(clr, 3));
   return new THREE.LineSegments(geometry, new THREE.LineBasicMaterial({ vertexColors: true }));
 }
-
+// Create oxygen contours from the provided mesh data, including positions, normals, and indices
 function createOxygenCountour(mesh) {
   const pos = Array.from(new Int16Array(deodeData(mesh.v).buffer), v => v / 1000);
   const normals = new Int16Array(deodeData(mesh.n).buffer);
@@ -135,7 +138,7 @@ function createOxygenCountour(mesh) {
   geometry.setIndex(new THREE.BufferAttribute(indices, 1));
   return geometry;
 }
-
+// Create a contour material with the specified color, including vertex and fragment shaders for rendering
 function createContourMaterial(color) {
   const countour = new THREE.ShaderMaterial({
     uniforms: {uColor: {value: new THREE.Vector3(...color)}},
@@ -163,7 +166,7 @@ function createContourMaterial(color) {
   return countour
 }
 
-
+// Load JSON data from the specified file and return it as a JavaScript object
 async function loadJson(file) {
   const response = await fetch(file);
   if (!response.ok) {
@@ -208,7 +211,7 @@ async function buildScenes() {
 buildScenes().catch((error) => {
   console.error("Error building scenes:", error);
 });
-
+// Create a star background with the specified count and radius, generating random positions for the stars
 function starBackground(count = 1500, radius = 100) {
   const positions = new Float32Array(count * 3);
     for (let i = 0; i < count; i++) {
@@ -223,7 +226,7 @@ function starBackground(count = 1500, radius = 100) {
   }
 venus_scene.add(starBackground());
 mercury_scene.add(starBackground());
-
+// VENUS AND MERCURY BUTTONS TO SWITCH BETWEEN SCENES AND SHOW OPTIONS
 document.getElementById("venus-button").addEventListener("click", () => {
   active_scene = venus_scene;
   showOptions("venus")
@@ -245,13 +248,13 @@ document.getElementById("auto-rotate-button").addEventListener("click", () => {
 
 let activePlanet = "venus";
 const infoPanel = document.querySelector(".information-panel");
-
+// Update the visibility of the information panel based on the active planet and the corresponding toggle checkbox
 function updateInfo(){
   infoPanel.hidden = !document.getElementById(`${activePlanet}-information-toggle`).checked;
   document.getElementById("venus-information").hidden = activePlanet !== "venus";
   document.getElementById("mercury-information").hidden = activePlanet !== "mercury"
 }
-
+// Show the options panel for the specified planet, updating the active planet and visibility of the corresponding panels
 function showOptions(planetName) {
   activePlanet = planetName;
   document.getElementById("venus-panel").hidden = planetName !== "venus";
@@ -260,15 +263,15 @@ function showOptions(planetName) {
 }
 
 showOptions("venus");
-
+// Set the visibility of the specified objects
 function setVisible(objects, visible) {
   for (const object of objects) object.visible = visible;
 }
-
+// Event listener for checkbox changes, calling the provided action with the checked state
 function onCheckbox(id, action) {
   document.getElementById(id).addEventListener("change", (event) => action(event.target.checked));
 }
-
+// Set up event listeners for the checkboxes to toggle visibility of planets, lines, contours and information for Venus and Mercury
 onCheckbox("venus-planet-toggle", (on) => setVisible(layers.venus.planet, on));
 onCheckbox("venus-B-toggle", (on) => setVisible(layers.venus.lines, on));
 onCheckbox("venus-O-toggle", (on) => setVisible(layers.venus.contours, on));
@@ -280,7 +283,7 @@ onCheckbox("venus-information-toggle", updateInfo);
 onCheckbox("mercury-information-toggle", updateInfo);
 
 let selectedMercuryTexture = "albedo"
-
+// Set the texture for Mercury based on the selected texture name, loading it if necessary and applying it to the planet meshes
 function setMercuryTexture(name) {
   selectedMercuryTexture = name;
   const path = MERCURY_TEXTURES[name];
@@ -294,13 +297,13 @@ function setMercuryTexture(name) {
   if (textureCache[path]) apply(textureCache[path]);
   else textureLoader.load(path, (texture) => { textureCache[path] = texture; apply(texture); });
 }
-
+// Event listeners for the radio buttons to change Mercury's texture based on user selection
 for (const radio of document.querySelectorAll('input[name="mercury-texture"]')) {
   radio.addEventListener("change", () => {
     if (radio.checked) setMercuryTexture(radio.value);
   });
 }
-
+// Animation loop to continuously render the active scene and update controls
 function animate() {
   requestAnimationFrame(animate);
   controls.update();
